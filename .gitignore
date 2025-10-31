@@ -2,7 +2,7 @@
 node_modules/
 npm-debug.log*
 
-# Build outputs
+# Build outputs (Tailwind CSS will rebuild these)
 dist/
 .next/
 out/
@@ -18,9 +18,6 @@ out/
 # OS generated files
 .DS_Store
 Thumbs.db
-
-# Docker
-.dockerignore
 
 # Logs
 *.log

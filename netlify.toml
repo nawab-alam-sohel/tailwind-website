@@ -1,8 +1,0 @@
-[build]
-  publish = "."
-  command = "npm install && npx tailwindcss -i ./scr/input.css -o ./dist/output.css"
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
