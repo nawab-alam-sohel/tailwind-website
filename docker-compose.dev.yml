@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  # Development service with hot reload
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+      - "35729:35729"  # Live reload port
+    volumes:
+      - .:/app
+      - /app/node_modules  # Anonymous volume for node_modules
+    environment:
+      - NODE_ENV=development
+    command: >
+      sh -c "
+        npm install &&
+        concurrently 
+          \"npx tailwindcss -i ./scr/input.css -o ./dist/output.css --watch\" 
+          \"live-server --port=3000 --host=0.0.0.0 --open=/index.html --watch=.,dist\"
+      "
+
+  # Production service (original)
+  prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3000"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
